@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg:#0b0f17;
+  --glass: rgba(255,255,255,0.04);
+}
+
+html.light{
+  --bg:#f7f7fb;
+}
+
+body{font-family: 'Poppins', Inter, system-ui; background:var(--bg);} 
+
+@keyframes spin {100% {transform: rotate(360deg)}}
+@keyframes pulse {0%,100% {opacity:.7; transform:scale(1)} 50% {opacity:1; transform:scale(1.06)}}
+
+/* Paw and bubble animations */
+@keyframes pawSlideIn {
+  0% { opacity: 0; transform: translateX(-20px) scale(0.5); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes pawWave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+@keyframes bubbleFadeIn {
+  0% { opacity: 0; transform: scale(0.8) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes bubbleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Typing effect */
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.paw-animation {
+  animation: pawSlideIn 0.5s ease-out, pawWave 1s ease-in-out 0.5s infinite, fadeOut 0.5s ease-in 2.5s forwards;
+  font-size: 24px;
+}
+
+.bubble-animation {
+  animation: bubbleFadeIn 0.5s ease-out, bubbleBounce 0.5s ease-in-out 0.5s, fadeOut 0.5s ease-in 2.5s forwards;
+}
+
+/* custom cursor */
+.cursor-dot{position:fixed;pointer-events:none;z-index:9999;width:14px;height:14px;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#06b6d4);box-shadow:0 6px 18px rgba(124,58,237,0.32);transform:translate(-50%,-50%);mix-blend-mode:screen;transition:transform .1s ease-out}
+
+*:hover .cursor-dot{transform:scale(1.3)}
+
+/* glass panel */
+.glass{background:rgba(255,255,255,0.06);backdrop-filter: blur(12px);-webkit-backdrop-filter: blur(12px);border:1px solid rgba(255,255,255,0.12);box-shadow:inset 0 -1px 0 rgba(255,255,255,0.1)}
+
+/* small utilities */
+.section{padding:6rem 0}
+
+/* typing caret */
+.typewriter-caret{display:inline-block;width:2px;height:1.15em;background:linear-gradient(180deg,#fff,#9be4ff);margin-left:6px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+
+/* subtle particles background for hero */
+.hero-bg{position:absolute;inset:0;z-index:-1;opacity:0.5}

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murali Krishna - AI & Data Science Student</title>
+    <script>
+        // Prevent flash of wrong theme on page load
+        try {
+            const theme = localStorage.getItem('theme') || 'light';
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        } catch (e) {}
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&family=Pacifico&family=Orbitron:wght@400;700;900&family=Playfair+Display:wght@400;700;900&family=Monoton&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-CWZn0_MB.css">
+</head>
+<body class="bg-white text-gray-900 dark:bg-slate-950 dark:text-white transition-colors duration-300">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-bar"></div>
+
+    <!-- Spotlight Navigation -->
+    <nav class="hidden md:block fixed top-0 z-50 w-full bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-gray-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#home" class="text-2xl font-bold gradient-text">MK</a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="nav-link text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:scale-105">About</a>
+                    <a href="#projects" class="nav-link text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:scale-105">Work</a>
+                    <a href="#skills" class="nav-link text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:scale-105">Skills</a>
+                    <a href="#contact" class="nav-link text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:scale-105">Contact</a>
+                    <button id="darkModeToggle" class="no-print px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 dark:bg-yellow-500 dark:hover:bg-yellow-400 text-white font-medium transition-all duration-300 hover:scale-110 flex items-center gap-2 focus-ring">
+                        <span id="lightIcon">🌙</span>
+                        <span id="darkIcon" class="hidden">☀️</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center space-x-3">
+                    <button id="mobileMenuBtn" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition-all duration-300 hover:scale-110 focus-ring">
+                        ☰
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="md:hidden border-t border-gray-200 dark:border-slate-800 mt-4">
+                <a href="#about" class="block py-3 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:translate-x-2">About</a>
+                <a href="#projects" class="block py-3 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:translate-x-2">Work</a>
+                <a href="#skills" class="block py-3 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:translate-x-2">Skills</a>
+                <a href="#contact" class="block py-3 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:translate-x-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Dark Mode Toggle -->
+    <div class="md:hidden fixed top-4 right-4 z-50">
+        <button id="darkModeToggle2" class="no-print px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 dark:bg-yellow-500 dark:hover:bg-yellow-400 text-white font-medium transition-all duration-300 hover:scale-110 flex items-center gap-2 focus-ring shadow-lg">
+            <span id="lightIcon2">🌙</span>
+            <span id="darkIcon2" class="hidden">☀️</span>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-8 md:pt-32 pb-20 px-6 min-h-screen flex items-center justify-center relative overflow-hidden hero-bg">
+        <!-- Floating Elements -->
+        <div class="absolute inset-0 -z-10">
+            <div class="absolute top-20 right-20 w-96 h-96 bg-gradient-to-br from-blue-400/20 to-purple-400/20 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-20 left-20 w-96 h-96 bg-gradient-to-br from-purple-400/20 to-pink-400/20 rounded-full blur-3xl animate-float" style="animation-delay: -2s;"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-br from-cyan-400/10 to-blue-400/10 rounded-full blur-2xl animate-float" style="animation-delay: -4s;"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Text Content -->
+                <div class="animate-fade-in-up space-y-8">
+                    <div class="space-y-4">
+                        <p class="text-sm font-semibold text-blue-600 dark:text-blue-400 tracking-wider uppercase">Hello, I'm</p>
+                        <h1 class="text-6xl lg:text-7xl font-bold leading-tight font-poppins">
+                            <span class="loki-m">M</span>urali Krishna
+                        </h1>
+                        <p class="text-xl lg:text-2xl text-gray-600 dark:text-gray-300 font-medium">AI & Data Science Student</p>
+                    </div>
+
+                    <p class="text-lg text-gray-600 dark:text-gray-400 max-w-xl leading-relaxed">
+                        Building smart and practical solutions using AI and modern technologies. Currently exploring the intersection of machine learning and web development to create innovative solutions.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#projects" class="btn-primary focus-ring px-8 py-4 text-white rounded-xl font-semibold text-center ripple-effect group">
+                            <span class="relative z-10">View My Work</span>
+                            <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                        <a href="#contact" class="btn-secondary focus-ring px-8 py-4 text-blue-600 dark:text-blue-400 rounded-xl font-semibold text-center ripple-effect">
+                            Get in Touch
+                        </a>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-500 animate-bounce">
+                        <span>Scroll to explore</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <!-- Photo & Stats -->
+                <div class="animate-slide-in-right">
+                    <div class="relative">
+                        <!-- Main Photo -->
+                        <div class="relative w-80 h-80 lg:w-96 lg:h-96 mx-auto">
+                            <div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-600 rounded-3xl blur-2xl opacity-30 animate-pulse"></div>
+                            <div class="relative glass rounded-3xl p-2 shadow-2xl">
+                                <img src="https://i.postimg.cc/L5vZzhMf/Whats-App-Image-2026-01-22-at-5-15-25-PM.jpg" alt="Murali Krishna" class="w-full h-full rounded-2xl object-cover">
+                            </div>
+                        </div>
+
+                        <!-- Floating Stats Cards -->
+                        <div class="absolute -top-4 -left-4 glass rounded-2xl p-4 shadow-xl animate-float">
+                            <div class="text-2xl font-bold gradient-text">1st Year</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Student</div>
+                        </div>
+
+                        <div class="absolute -bottom-4 -right-4 glass rounded-2xl p-4 shadow-xl animate-float" style="animation-delay: -1s;">
+                            <div class="text-2xl font-bold gradient-text">AI/ML</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Focus Area</div>
+                        </div>
+
+                        <div class="absolute top-1/2 -right-8 glass rounded-2xl p-4 shadow-xl animate-float" style="animation-delay: -3s;">
+                            <div class="text-2xl font-bold gradient-text">5+</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Projects</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 bg-gradient-to-br from-gray-50 to-white dark:from-slate-900 dark:to-slate-800 relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-20 left-20 w-64 h-64 bg-blue-500 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-20 w-64 h-64 bg-purple-500 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto relative">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="animate-slide-in-left">
+                    <div class="space-y-6">
+                        <div class="space-y-2">
+                            <p class="text-sm font-semibold text-blue-600 dark:text-blue-400 tracking-wider uppercase">About Me</p>
+                            <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white leading-tight">Dedicated to Innovation</h2>
+                        </div>
+
+                        <div class="space-y-4 text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                            <p>
+                                I am a dedicated Artificial Intelligence and Data Science student with a strong passion for developing real-world applications. I enjoy exploring new technologies and building projects that solve actual problems.
+                            </p>
+                            <p>
+                                Currently in my 1st year, I'm focusing on continuous learning and practical implementation of AI concepts. My goal is to create innovative solutions that make everyday life easier and more efficient.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-4">
+                            <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">Problem Solver</span>
+                            <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-full text-sm font-medium">Quick Learner</span>
+                            <span class="px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm font-medium">Team Player</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="animate-slide-in-right">
+                    <div class="relative">
+                        <!-- Main Card -->
+                        <div class="glass rounded-3xl p-8 shadow-2xl">
+                            <div class="space-y-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+                                        <i class="fas fa-lightbulb text-white text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900 dark:text-white">Innovation Focus</h3>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Always exploring new technologies</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center">
+                                        <i class="fas fa-code text-white text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900 dark:text-white">Practical Coding</h3>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Building real-world solutions</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-teal-600 rounded-xl flex items-center justify-center">
+                                        <i class="fas fa-brain text-white text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900 dark:text-white">AI Enthusiast</h3>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Passionate about machine learning</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Achievement -->
+                        <div class="absolute -top-6 -right-6 glass rounded-2xl p-4 shadow-xl animate-float">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold gradient-text">2024</div>
+                                <div class="text-xs text-gray-600 dark:text-gray-400">Started Journey</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+                    </div>
+                </div>
+            </div>
+
+            <div class="animate-slide-in-right space-y-6">
+                <div class="glass rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-2">🎓 Education</h3>
+                    <p class="text-gray-600 dark:text-gray-400">B.Tech in AI & Data Science (1st Year)</p>
+                </div>
+                <div class="glass rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-2">💡 Focus</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Machine Learning, Web Development, Problem-Solving</p>
+                </div>
+                <div class="glass rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-2">🚀 Goal</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Build practical AI solutions for real-world impact</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 bg-gradient-to-br from-white to-gray-50 dark:from-slate-950 dark:to-slate-900 relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-40 right-40 w-80 h-80 bg-blue-500 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-40 left-40 w-80 h-80 bg-purple-500 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto relative">
+            <div class="text-center mb-20 animate-fade-in-up">
+                <div class="space-y-4">
+                    <p class="text-sm font-semibold text-blue-600 dark:text-blue-400 tracking-wider uppercase">My Work</p>
+                    <h2 class="text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white">Featured Projects</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                        A selection of projects I've built to solve real problems and learn new technologies
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 stagger-item">
+                <!-- SkyFetch Weather Dashboard -->
+                <div class="project-card card-interactive group relative overflow-hidden">
+                    <div class="relative h-64 bg-gradient-to-br from-cyan-400 via-blue-500 to-indigo-600 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="relative z-10 text-6xl animate-float">🌦️</div>
+                        <div class="absolute top-4 right-4 glass rounded-xl px-3 py-1 text-xs font-medium text-cyan-700 dark:text-cyan-300">
+                            Web App
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-b-3xl p-8 -mt-6 relative z-10">
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">SkyFetch Weather Dashboard</h3>
+                                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    A dynamic weather dashboard with real-time updates using API integration. Focused on user experience and data accuracy.
+                                </p>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">JavaScript</span>
+                                <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm font-medium">API</span>
+                                <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-full text-sm font-medium">Web</span>
+                            </div>
+
+                            <div class="pt-4">
+                                <a href="https://github.com/krishhh4117" target="_blank" class="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-semibold group-hover:translate-x-1 transition-transform">
+                                    View Project
+                                    <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tic Tac Toe -->
+                <div class="project-card project-card-expand card-interactive group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-800 shadow-sm transition-all duration-300" data-tech="mobile,game,logic">
+                    <div class="relative h-48 bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center text-5xl">
+                        🎮
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2">Tic Tac Toe Game (APK)</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">A fully functional Tic Tac Toe game for Android with optimized logic building and intuitive user interaction.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-orange-100 dark:bg-orange-900 text-orange-700 dark:text-orange-300 px-3 py-1 rounded-full">Mobile</span>
+                            <span class="text-xs bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 px-3 py-1 rounded-full">Game</span>
+                        </div>
+                        <div class="project-details">
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Implemented AI logic for computer opponent, smooth animations, and engaging mobile game mechanics.</p>
+                        </div>
+                        <a href="https://github.com/krishhh4117" target="_blank" class="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium hover-glow">
+                            View Project → <span class="expand-icon ml-2">▼</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bus Tracking -->
+                <div class="project-card project-card-expand group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-800 shadow-sm hover:shadow-2xl transition" data-tech="mobile,tracking,location">
+                    <div class="relative h-48 bg-gradient-to-br from-orange-400 to-red-600 flex items-center justify-center text-5xl">
+                        🚌
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2">Bus Tracking App (Planned)</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">Designing a real-time bus tracking system for Tamil Nadu to improve public transportation accessibility.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full">Mobile</span>
+                            <span class="text-xs bg-cyan-100 dark:bg-cyan-900 text-cyan-700 dark:text-cyan-300 px-3 py-1 rounded-full">Location</span>
+                        </div>
+                        <div class="project-details">
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Will include real-time GPS tracking, route optimization, and community feedback system for commuters.</p>
+                        </div>
+                        <span class="inline-flex items-center text-gray-500 dark:text-gray-400 font-medium">
+                            Coming Soon
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Voice Assistant -->
+                <div class="project-card project-card-expand group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-800 shadow-sm hover:shadow-2xl transition" data-tech="ai,education,audio">
+                    <div class="relative h-48 bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center text-5xl">
+                        🎤
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2">Voice Assistant for Chemistry</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">An educational tool developed with Google SDK that helps students understand chemistry concepts through voice interaction.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 px-3 py-1 rounded-full">AI</span>
+                            <span class="text-xs bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 px-3 py-1 rounded-full">Education</span>
+                        </div>
+                        <div class="project-details">
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Integrated Google Speech Recognition SDK for interactive learning with voice commands and audio feedback.</p>
+                        </div>
+                        <span class="inline-flex items-center text-gray-500 dark:text-gray-400 font-medium">
+                            Science Exhibition Project
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-6 bg-gray-50 dark:bg-slate-900">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <p class="text-sm text-blue-600 dark:text-blue-400 font-semibold mb-2">EXPERTISE</p>
+                <h2 class="text-5xl font-bold mb-4">Skills & Technologies</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Programming Languages -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-6">Languages</h3>
+                    <div class="space-y-4">
+                        <div class="skill-item glass rounded-lg p-4 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Python</span>
+                                <span class="text-sm text-gray-600 dark:text-gray-400">Beginner</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="skill-fill h-full w-1/3 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item glass rounded-lg p-4 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">JavaScript</span>
+                                <span class="text-sm text-gray-600 dark:text-gray-400">Beginner</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="skill-fill h-full w-1/4 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item glass rounded-lg p-4 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">HTML & CSS</span>
+                                <span class="text-sm text-gray-600 dark:text-gray-400">Beginner</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="skill-fill h-full w-1/3 bg-gradient-to-r from-orange-500 to-orange-600 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item glass rounded-lg p-4 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">React</span>
+                                <span class="text-sm text-gray-600 dark:text-gray-400">Beginner</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="skill-fill h-full w-1/4 bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools & Tech -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-6">Tools & Technologies</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="skill-item glass rounded-lg p-4 text-center font-medium hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/20">Git</div>
+                        <div class="skill-item glass rounded-lg p-4 text-center font-medium hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/20">GitHub</div>
+                        <div class="skill-item glass rounded-lg p-4 text-center font-medium hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/20">VS Code</div>
+                        <div class="skill-item glass rounded-lg p-4 text-center font-medium hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/20">API</div>
+                        <div class="skill-item glass rounded-lg p-4 text-center font-medium hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/20">Tailwind CSS</div>
+                        <div class="skill-item glass rounded-lg p-4 text-center font-medium hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/20">Node.js</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strengths -->
+            <div class="mt-16 pt-16 border-t border-gray-200 dark:border-slate-800">
+                <h3 class="text-2xl font-semibold mb-8 text-center">Key Strengths</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass rounded-lg p-6 text-center hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/20">
+                        <p class="font-semibold">Problem-Solving</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">Strong analytical skills</p>
+                    </div>
+                    <div class="glass rounded-lg p-6 text-center hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/20">
+                        <p class="font-semibold">Quick Learner</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">Self-motivated & adaptable</p>
+                    </div>
+                    <div class="glass rounded-lg p-6 text-center hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/20">
+                        <p class="font-semibold">Creative</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">Innovative thinking</p>
+                    </div>
+                    <div class="glass rounded-lg p-6 text-center hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/20">
+                        <p class="font-semibold">Disciplined</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">Committed to growth</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Tools Section -->
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 bg-gradient-to-br from-gray-50 to-white dark:from-slate-900 dark:to-slate-800 relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-20 left-20 w-64 h-64 bg-blue-500 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-20 w-64 h-64 bg-purple-500 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto text-center relative">
+            <div class="animate-fade-in-up space-y-8 mb-16">
+                <div class="space-y-4">
+                    <p class="text-sm font-semibold text-blue-600 dark:text-blue-400 tracking-wider uppercase">Get In Touch</p>
+                    <h2 class="text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white">Let's Connect</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                        I'm always interested in hearing about new opportunities and ideas. Feel free to reach out!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Methods -->
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <!-- Email -->
+                <div class="contact-card animate-fade-in-up">
+                    <div class="text-center space-y-6 p-8">
+                        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-red-400 to-pink-500 flex items-center justify-center shadow-lg">
+                            <i class="fas fa-envelope text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Email</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-4">Drop me a message</p>
+                            <button id="emailBtn" data-email="muralikrishna4117@gmail.com" class="btn-ghost focus-ring px-6 py-3 rounded-xl font-semibold text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                                Send Email
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GitHub -->
+                <div class="contact-card animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="text-center space-y-6 p-8">
+                        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center shadow-lg">
+                            <i class="fab fa-github text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">GitHub</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-4">Check my code</p>
+                            <a href="https://github.com/krishhh4117" target="_blank" class="btn-ghost focus-ring px-6 py-3 rounded-xl font-semibold text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-block">
+                                View Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LinkedIn -->
+                <div class="contact-card animate-fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="text-center space-y-6 p-8">
+                        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-lg">
+                            <i class="fab fa-linkedin text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">LinkedIn</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-4">Let's connect professionally</p>
+                            <a href="https://www.linkedin.com/in/murali-krishna-8209b2307" target="_blank" class="btn-ghost focus-ring px-6 py-3 rounded-xl font-semibold text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-block">
+                                Connect
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Resume Button -->
+            <div class="animate-fade-in-up">
+                <a href="resume.jpg" target="_blank" rel="noopener noreferrer" class="btn-primary focus-ring px-8 py-4 text-white rounded-xl font-semibold ripple-effect group shadow-xl inline-block">
+                    <i class="fas fa-file-alt mr-2"></i>
+                    View Resume
+                    <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200/50 dark:border-slate-800/50 bg-gradient-to-r from-white to-gray-50 dark:from-slate-950 dark:to-slate-900 py-12 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center space-y-4">
+                <div class="flex justify-center items-center gap-2 mb-4">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">MK</span>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">Murali Krishna</span>
+                </div>
+                <p class="text-gray-600 dark:text-gray-400 max-w-md mx-auto leading-relaxed">
+                    Building the future, one line of code at a time. Always learning, always growing.
+                </p>
+                <div class="flex justify-center gap-6 pt-4">
+                    <a href="https://github.com/krishhh4117" target="_blank" class="text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/murali-krishna-8209b2307" target="_blank" class="text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="mailto:muralikrishna4117@gmail.com" class="text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                </div>
+                <p class="text-sm text-gray-500 dark:text-gray-500 pt-4 border-t border-gray-200 dark:border-slate-800">
+                    © 2026 Murali Krishna. Crafted with ❤️ and modern web technologies.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
