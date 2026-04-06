@@ -5,13 +5,18 @@
 :root{
   --bg:#0b0f17;
   --glass: rgba(255,255,255,0.04);
+  --text: #ffffff;
+  --text-secondary: #d1d5db;
 }
 
 html.light{
   --bg:#f7f7fb;
+  --glass: rgba(0,0,0,0.04);
+  --text: #111827;
+  --text-secondary: #4b5563;
 }
 
-body{font-family: 'Poppins', Inter, system-ui; background:var(--bg);} 
+body{font-family: 'Poppins', Inter, system-ui; background:var(--bg); color: var(--text);} 
 
 @keyframes spin {100% {transform: rotate(360deg)}}
 @keyframes pulse {0%,100% {opacity:.7; transform:scale(1)} 50% {opacity:1; transform:scale(1.06)}}

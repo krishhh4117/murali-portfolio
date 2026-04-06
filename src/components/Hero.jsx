@@ -13,7 +13,7 @@ export default function Hero(){
       <div className="relative container mx-auto px-4 lg:px-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <motion.div initial={{x:-24,opacity:0}} whileInView={{x:0,opacity:1}} transition={{duration:0.8}} viewport={{once:true}}>
           <h1 className="text-4xl md:text-6xl font-black leading-tight text-white">
-            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-cyan-300">Murali Krishna</span>
+            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-cyan-300"><span style={{fontFamily: 'Orbitron, sans-serif', fontWeight: '900'}}>M</span>urali Krishna</span>
           </h1>
           <p className="mt-5 text-base md:text-lg text-slate-300 max-w-xl">
             AI & Data Science student building polished, production-grade web apps with data-driven UX and scalable code architecture.

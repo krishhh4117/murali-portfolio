@@ -31,7 +31,11 @@ export default function App(){
   }
 
   return (
-    <div className="font-poppins min-h-screen text-white bg-[radial-gradient(circle_at_20%_20%,rgba(124,58,237,0.45),transparent_25%),radial-gradient(circle_at_80%_15%,rgba(6,182,212,0.35),transparent_31%),#050a15] overflow-x-hidden">
+    <div className={`font-poppins min-h-screen overflow-x-hidden transition-colors duration-300 ${
+      theme === 'dark' 
+        ? 'text-white bg-[radial-gradient(circle_at_20%_20%,rgba(124,58,237,0.45),transparent_25%),radial-gradient(circle_at_80%_15%,rgba(6,182,212,0.35),transparent_31%),#050a15]'
+        : 'text-gray-900 bg-[radial-gradient(circle_at_20%_20%,rgba(124,58,237,0.15),transparent_25%),radial-gradient(circle_at_80%_15%,rgba(6,182,212,0.15),transparent_31%),#f7f7fb]'
+    }`}>
       <Cursor />
       <ThemeToggle theme={theme} toggle={toggleTheme} />
       {loading && <Loader />}

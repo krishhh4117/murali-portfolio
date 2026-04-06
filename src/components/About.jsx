@@ -8,7 +8,7 @@ export default function About(){
         <div className="md:col-span-1">
           <div className="glass p-6 rounded-3xl border border-white/10 shadow-neon-sm">
             <div className="w-44 h-44 rounded-full bg-gradient-to-br from-purple-500 to-cyan-300 flex items-center justify-center text-black text-2xl font-extrabold mx-auto">MK</div>
-            <h3 className="text-center mt-4 text-2xl font-bold">Murali Krishna</h3>
+            <h3 className="text-center mt-4 text-2xl font-bold"><span style={{fontFamily: 'Orbitron, sans-serif', fontWeight: '900'}}>M</span>urali Krishna</h3>
             <p className="text-center text-sm text-slate-300 mt-1">AI & Data Science Student · Aspiring Software Developer</p>
           </div>
         </div>

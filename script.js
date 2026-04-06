@@ -384,14 +384,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const lokiMElement = document.querySelector('.loki-m');
     if (!lokiMElement) return;
 
-    // Font families for random switching
+    // Use a fixed Orbitron font for the M
     const fonts = [
-        { name: 'Pacifico', size: '1.35em' },
-        { name: 'Orbitron', size: '1.32em', weight: '700' },
-        { name: 'Playfair Display', size: '1.38em', weight: '700' },
-        { name: 'Monoton', size: '1.30em' },
-        { name: 'Bebas Neue', size: '1.28em' },
-        { name: 'Inter', size: '1.35em', weight: '900' }
+        { name: 'Orbitron', size: '1.32em', weight: '700' }
     ];
 
     // Color combinations for neon glow effect
@@ -435,7 +430,7 @@ document.addEventListener('DOMContentLoaded', function() {
         lokiMElement.style.animation = animation;
 
         // Random indices for next update
-        currentFontIndex = Math.floor(Math.random() * fonts.length);
+        currentFontIndex = 0;
         currentColorIndex = Math.floor(Math.random() * glowColors.length);
         animationIndex = Math.floor(Math.random() * animations.length);
     }
@@ -454,11 +449,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     lokiMElement.addEventListener('mouseleave', () => {
-        const font = fonts[Math.floor(Math.random() * fonts.length)];
+        const font = fonts[0];
         const color = glowColors[Math.floor(Math.random() * glowColors.length)];
         const animation = animations[Math.floor(Math.random() * animations.length)];
 
         lokiMElement.style.fontFamily = `'${font.name}', sans-serif`;
+        lokiMElement.style.fontWeight = font.weight;
+        lokiMElement.style.fontSize = font.size;
         lokiMElement.style.animation = animation;
         lokiMElement.style.textShadow = color.shadow;
     });
